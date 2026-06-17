@@ -1,0 +1,507 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitForm Optimizer · MOD-05</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --accent: #FF4500;
+      --card: #111111;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: white;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Noise Texture Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0.05;
+      mix-blend-mode: overlay;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    }
+
+    /* Portal Card Hover Effect */
+    .portal-card {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 69, 0, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .portal-card:hover::before {
+      opacity: 1;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 69, 0, 0.6);
+    }
+
+    /* Gradient Orbs */
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.15;
+    }
+
+    .orb-accent {
+      background: radial-gradient(circle, rgba(255, 69, 0, 0.4), transparent);
+    }
+
+    .orb-emerald {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent);
+    }
+
+    .orb-cyan {
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.3), transparent);
+    }
+
+    /* Glass card matching index theme */
+    .glass {
+      background: rgba(17, 17, 17, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-strong {
+      background: rgba(17, 17, 17, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .field {
+      background: rgba(5, 5, 5, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+    }
+
+    .field:focus {
+      outline: none;
+      border-color: rgba(255, 69, 0, 0.6);
+      box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FF4500, #ff6b35);
+      box-shadow: 0 10px 30px -10px rgba(255, 69, 0, 0.5);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 15px 40px -10px rgba(255, 69, 0, 0.7);
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Metric card glow */
+    .metric-card {
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 69, 0, 0.4);
+      box-shadow: 0 20px 60px rgba(255, 69, 0, 0.15);
+    }
+
+    .text-glow-emerald {
+      text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+
+    .text-glow-cyan {
+      text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#050505] selection:bg-[#FF4500] selection:text-white">
+  <div class="noise-overlay"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Header -->
+    <header class="mb-8 flex items-center justify-between reveal">
+      <div>
+        <p class="text-xs tracking-[0.25em] text-[#FF4500]/80 font-mono">MOD-05</p>
+        <h1 class="mt-1 text-3xl sm:text-4xl font-medium font-serif bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
+          FitForm Optimizer
+        </h1>
+        <p class="mt-2 text-slate-500 text-sm font-light">Dynamic caloric targets & weekly training split, tuned to your physique.</p>
+      </div>
+      <span class="hidden sm:inline-flex chip rounded-full px-3 py-1 text-xs text-slate-400">Premium · Glass UI</span>
+    </header>
+
+    <!-- Floating Orbs -->
+    <div class="fixed -left-32 top-20 w-64 h-64 gradient-orb orb-accent pointer-events-none"></div>
+    <div class="fixed -right-40 bottom-40 w-80 h-80 gradient-orb orb-accent pointer-events-none"></div>
+
+    <!-- Input Panel -->
+    <section class="glass-strong rounded-2xl p-6 sm:p-8 reveal">
+      <h2 class="text-lg font-medium text-white mb-5 flex items-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-[#FF4500] shadow-[0_0_12px_2px_rgba(255,69,0,0.7)]"></span>
+        Physique Inputs
+      </h2>
+
+      <form id="fitform" method="POST" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        {% csrf_token %}
+
+        <div class="md:col-span-2 lg:col-span-5 flex justify-end pt-2">
+          <span id="fitform-api-error" class="hidden text-sm text-rose-400"></span>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-slate-500 mb-1.5">Weight (kg)</label>
+          <input type="number" step="0.1" name="weight" required value="{{ inputs.weight|default:'' }}"
+                 class="field w-full rounded-xl px-4 py-2.5 transition-colors" placeholder="e.g. 72.5" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-slate-500 mb-1.5">Height (cm)</label>
+          <input type="number" step="0.1" name="height" required value="{{ inputs.height|default:'' }}"
+                 class="field w-full rounded-xl px-4 py-2.5 transition-colors" placeholder="e.g. 175" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-slate-500 mb-1.5">Age</label>
+          <input type="number" name="age" required value="{{ inputs.age|default:'' }}"
+                 class="field w-full rounded-xl px-4 py-2.5 transition-colors" placeholder="e.g. 28" />
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-slate-500 mb-1.5">Gender</label>
+          <select name="gender" class="field w-full rounded-xl px-4 py-2.5 transition-colors">
+            <option {% if inputs.gender == "Male" %}selected{% endif %}>Male</option>
+            <option {% if inputs.gender == "Female" %}selected{% endif %}>Female</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-slate-500 mb-1.5">Fitness Goal</label>
+          <select name="fitness_goal" class="field w-full rounded-xl px-4 py-2.5 transition-colors">
+            <option {% if inputs.fitness_goal == "Weight Loss" %}selected{% endif %}>Weight Loss</option>
+            <option {% if inputs.fitness_goal == "Weight Gain" %}selected{% endif %}>Weight Gain</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2 lg:col-span-5 flex justify-end pt-2">
+          <button type="submit"
+                  class="btn-primary text-white font-medium rounded-xl px-6 py-2.5 transition-all duration-300">
+            Optimize My Plan →
+          </button>
+        </div>
+      </form>
+
+      {% if error %}
+        <p class="mt-4 text-sm text-rose-400">{{ error }}</p>
+      {% endif %}
+    </section>
+
+    {% if submitted %}
+    <!-- Daily Metabolic Metrics Summary Hub -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+      <!-- CARD A: Daily Caloric Intake Target -->
+      <div class="metric-card bg-[#111] border border-white/10 rounded-2xl p-6 relative overflow-hidden reveal">
+        <div class="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl"></div>
+        <div class="absolute top-4 right-4">
+          <div class="w-12 h-12 rounded-full bg-[#FF4500]/20 flex items-center justify-center border border-[#FF4500]/30">
+            <iconify-icon icon="lucide:utensils-crossed" class="text-[#FF4500] text-xl"></iconify-icon>
+          </div>
+        </div>
+        <p class="text-xs uppercase tracking-wider text-slate-500 font-mono">TARGET DAILY INTAKE</p>
+        <p class="mt-2 text-5xl font-medium text-emerald-400 text-glow-emerald">
+          <span id="target_calories">{{ target_calories|default:'' }}</span>
+          <span class="text-xl text-slate-500 font-light"> kcal</span>
+        </p>
+        <div class="mt-4 flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 chip rounded-full px-3 py-1 text-xs text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Based on your fitness goal
+          </span>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2 text-xs">
+          <span class="chip rounded-full px-3 py-1 text-slate-500">BMR: {{ bmr }} kcal</span>
+          <span class="chip rounded-full px-3 py-1 text-slate-500">Maintenance: {{ maintenance_calories }} kcal</span>
+        </div>
+      </div>
+
+      <!-- CARD B: Daily Active Cardio Burn Target -->
+      <div class="metric-card bg-[#111] border border-white/10 rounded-2xl p-6 relative overflow-hidden reveal" style="transition-delay: 100ms;">
+        <div class="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="absolute top-4 right-4">
+          <div class="w-12 h-12 rounded-full bg-[#FF4500]/20 flex items-center justify-center border border-[#FF4500]/30">
+            <iconify-icon icon="lucide:flame" class="text-[#FF4500] text-xl"></iconify-icon>
+          </div>
+        </div>
+        <p class="text-xs uppercase tracking-wider text-slate-500 font-mono">ACTIVE METABOLIC BURN</p>
+        <p class="mt-2 text-5xl font-medium text-cyan-400 text-glow-cyan">
+          <span id="cardio_burn_goal">{{ cardio_plan.burn_goal|default:'' }}</span>
+          <span class="text-xl text-slate-500 font-light"> kcal</span>
+        </p>
+        <p class="mt-3 text-sm text-slate-400 font-light" id="cardio_plan_activity">{{ cardio_plan.activity|default:'' }}</p>
+        <div class="mt-3">
+          <span class="inline-block chip rounded-full px-3 py-1 text-xs text-cyan-300" id="cardio_plan_headline">{{ cardio_plan.headline|default:'' }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="glass-strong rounded-2xl p-6 sm:p-8 mt-8 reveal">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-lg font-medium text-white flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-[#FF4500] shadow-[0_0_12px_2px_rgba(255,69,0,0.7)]"></span>
+          Weekly Training Split
+        </h2>
+        <span class="text-xs text-slate-500 font-mono">7-day layout</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+        {% for day in weekly_workout %}
+          <div class="portal-card glass rounded-xl p-4">
+            <p class="text-xs uppercase tracking-widest text-[#FF4500]/80 font-mono">{{ day.day }}</p>
+            <p class="mt-1 font-medium text-white">{{ day.focus }}</p>
+            <p class="mt-2 text-xs text-slate-500 leading-relaxed font-light">{{ day.muscles }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <footer class="mt-10 text-center text-xs text-slate-600 font-mono">
+      FitForm Optimizer · MOD-05 · Mifflin-St Jeor × 1.375 (moderate activity)
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Reveal on scroll
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      const form = document.getElementById('fitform');
+      const apiErrorEl = document.getElementById('fitform-api-error');
+
+      if (!form) return;
+
+      const hideApiError = () => {
+        if (!apiErrorEl) return;
+        apiErrorEl.classList.add('hidden');
+        apiErrorEl.textContent = '';
+      };
+
+      const showApiError = (msg) => {
+        if (!apiErrorEl) return;
+        apiErrorEl.textContent = msg;
+        apiErrorEl.classList.remove('hidden');
+      };
+
+      const getPayload = () => {
+        const fd = new FormData(form);
+        const weight = Number(fd.get('weight'));
+        const height = Number(fd.get('height'));
+        const age = Number(fd.get('age'));
+        const gender = fd.get('gender');
+        const fitness_goal = fd.get('fitness_goal');
+
+        return {
+          weight: weight,
+          height: height,
+          age: age,
+          gender: gender,
+          fitness_goal: fitness_goal,
+        };
+      };
+
+      const updateFromResponse = (data) => {
+        if (!data || data.status !== 'success') return;
+
+        // Find or create the metrics hub section
+        let metricsHub = document.getElementById('metrics-hub');
+        if (!metricsHub) {
+          const inputSection = document.querySelector('#fitform').closest('section');
+          const footer = document.querySelector('footer');
+          
+          metricsHub = document.createElement('section');
+          metricsHub.id = 'metrics-hub';
+          metricsHub.className = 'grid grid-cols-1 md:grid-cols-2 gap-5 mt-8';
+          inputSection.parentNode.insertBefore(metricsHub, inputSection.nextSibling);
+        }
+        metricsHub.style.display = 'grid';
+
+        // Find or create the weekly schedule section
+        let weeklySchedule = document.getElementById('weekly-schedule');
+        if (!weeklySchedule) {
+          weeklySchedule = document.createElement('section');
+          weeklySchedule.id = 'weekly-schedule';
+          weeklySchedule.className = 'glass-strong rounded-2xl p-6 sm:p-8 mt-8';
+          metricsHub.parentNode.insertBefore(weeklySchedule, metricsHub.nextSibling);
+        }
+        weeklySchedule.style.display = 'block';
+
+        // Update CARD A & CARD B
+        metricsHub.innerHTML = `
+          <div class="metric-card bg-[#111] border border-white/10 rounded-2xl p-6 relative overflow-hidden reveal active">
+            <div class="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl"></div>
+            <div class="absolute top-4 right-4">
+              <div class="w-12 h-12 rounded-full bg-[#FF4500]/20 flex items-center justify-center border border-[#FF4500]/30">
+                <iconify-icon icon="lucide:utensils-crossed" class="text-[#FF4500] text-xl"></iconify-icon>
+              </div>
+            </div>
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-mono">TARGET DAILY INTAKE</p>
+            <p class="mt-2 text-5xl font-medium text-emerald-400 text-glow-emerald">
+              <span id="target_calories">${data.target_calories ?? ''}</span>
+              <span class="text-xl text-slate-500 font-light"> kcal</span>
+            </p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 chip rounded-full px-3 py-1 text-xs text-emerald-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Based on your fitness goal
+              </span>
+            </div>
+          </div>
+
+          <div class="metric-card bg-[#111] border border-white/10 rounded-2xl p-6 relative overflow-hidden reveal active" style="transition-delay: 100ms;">
+            <div class="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-cyan-500/10 blur-3xl"></div>
+            <div class="absolute top-4 right-4">
+              <div class="w-12 h-12 rounded-full bg-[#FF4500]/20 flex items-center justify-center border border-[#FF4500]/30">
+                <iconify-icon icon="lucide:flame" class="text-[#FF4500] text-xl"></iconify-icon>
+              </div>
+            </div>
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-mono">ACTIVE METABOLIC BURN</p>
+            <p class="mt-2 text-5xl font-medium text-cyan-400 text-glow-cyan">
+              <span id="cardio_burn_goal">${data.cardio_plan?.burn_goal ?? ''}</span>
+              <span class="text-xl text-slate-500 font-light"> kcal</span>
+            </p>
+            <p class="mt-3 text-sm text-slate-400 font-light" id="cardio_plan_activity">${data.cardio_plan?.activity ?? ''}</p>
+            <div class="mt-3">
+              <span class="inline-block chip rounded-full px-3 py-1 text-xs text-cyan-300" id="cardio_plan_headline">${data.cardio_plan?.headline ?? ''}</span>
+            </div>
+          </div>
+        `;
+
+        // Update weekly workout schedule
+        if (Array.isArray(data.weekly_workout)) {
+          weeklySchedule.innerHTML = `
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="text-lg font-medium text-white flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-[#FF4500] shadow-[0_0_12px_2px_rgba(255,69,0,0.7)]"></span>
+                Weekly Training Split
+              </h2>
+              <span class="text-xs text-slate-500 font-mono">7-day layout</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+              ${data.weekly_workout.map((day) => `
+                <div class="portal-card glass rounded-xl p-4">
+                  <p class="text-xs uppercase tracking-widest text-[#FF4500]/80 font-mono">${day.day ?? ''}</p>
+                  <p class="mt-1 font-medium text-white">${day.focus ?? ''}</p>
+                  <p class="mt-2 text-xs text-slate-500 leading-relaxed font-light">${day.muscles ?? ''}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideApiError();
+
+        const payload = getPayload();
+
+        if (!payload.gender || !payload.fitness_goal ||
+            Number.isNaN(payload.weight) || Number.isNaN(payload.height) || Number.isNaN(payload.age)) {
+          showApiError('Please fill valid weight, height, age, gender, and fitness goal.');
+          return;
+        }
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const res = await fetch('http://127.0.0.1:8000/api/fitform/', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          });
+
+          if (!res.ok) {
+            throw new Error('Bad response from local API');
+          }
+
+          const data = await res.json();
+          if (data && data.status === 'success') {
+            updateFromResponse(data);
+          } else {
+            showApiError('Local optimizer returned an error.');
+          }
+        } catch (err) {
+          showApiError('Could not reach local server on port 8000. Make sure `python manage.py runserver` is running.');
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      });
+
+      window.addEventListener('load', () => {
+        hideApiError();
+      });
+    })();
+  </script>
+</body>
+</html>

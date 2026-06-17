@@ -1,0 +1,20 @@
+<nav class="absolute top-0 left-0 w-full z-50 bg-gradient-to-b from-black/60 to-transparent">
+    <div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+        
+        <a href="{% url 'portfolio:index' %}" class="flex items-center gap-2 group">
+            <span class="font-serif text-xl md:text-2xl font-semibold text-white tracking-tight">
+                Superdesign<span class="text-[#FF4500]">.</span>
+            </span>
+        </a>
+
+        <div class="flex items-center gap-6 md:gap-8">
+            <a href="{% url 'portfolio:resumemaker' %}" class="text-[11px] md:text-xs font-mono uppercase tracking-widest text-gray-300 hover:text-[#FF4500] transition-colors duration-300">
+                // Resume Maker
+            </a>
+            <a href="{% url 'portfolio:calculator' %}" class="text-[11px] md:text-xs font-mono uppercase tracking-widest text-gray-300 hover:text-[#FF4500] transition-colors duration-300">
+                // Calculator
+            </a>
+        </div>
+
+    </div>
+</nav>

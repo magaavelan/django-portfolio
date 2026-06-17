@@ -1,0 +1,515 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="icon" type="image/png" href="{% static 'hello/images/logo.png' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #FF4500;
+            --card: #111111;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Noise Texture Overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.05;
+            mix-blend-mode: overlay;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+        }
+
+        /* Floating 3D Geometric Shapes */
+        @keyframes float-slow-1 {
+            0%, 100% { transform: translateY(0) translateX(0) rotateZ(0deg); }
+            33% { transform: translateY(-30px) translateX(20px) rotateZ(120deg); }
+            66% { transform: translateY(20px) translateX(-15px) rotateZ(240deg); }
+        }
+
+        @keyframes float-slow-2 {
+            0%, 100% { transform: translateY(0) translateX(0) rotateZ(0deg); }
+            33% { transform: translateY(25px) translateX(-25px) rotateZ(-120deg); }
+            66% { transform: translateY(-20px) translateX(15px) rotateZ(-240deg); }
+        }
+
+        @keyframes float-slow-3 {
+            0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-40px) rotateX(180deg) rotateY(180deg); }
+        }
+
+        .float-shape-1 {
+            animation: float-slow-1 20s ease-in-out infinite;
+        }
+
+        .float-shape-2 {
+            animation: float-slow-2 24s ease-in-out infinite;
+        }
+
+        .float-shape-3 {
+            animation: float-slow-3 18s ease-in-out infinite;
+        }
+
+        /* Gradient Orbs */
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.2;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.5), transparent);
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 100, 50, 0.3), transparent);
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.25), transparent);
+        }
+
+        /* Year Card Hover Effect */
+        .year-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .year-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 69, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .year-card:hover::before {
+            opacity: 1;
+        }
+
+        .year-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 69, 0, 0.6);
+        }
+
+        /* Image Hover Effect */
+        .college-image {
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+
+        .college-image img {
+            transition: transform 0.5s ease;
+        }
+
+        .college-image:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-[#050505] selection:bg-[#FF4500] selection:text-white">
+        <div class="noise-overlay"></div>
+
+        <!-- GLOBAL NAVBAR -->
+        <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-8">
+            <div class="container mx-auto px-6 flex items-center justify-between">
+                <a href="{% url 'portfolio:index' %}" id="nav-logo-link" class="text-2xl font-bold tracking-tighter font-serif">
+                    Superdesign.
+                </a>
+                
+                <!-- Contact Info - Minimalist Style -->
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="mailto:magaavelan21@gmail.com" class="text-sm text-gray-400 hover:text-[#FF4500] transition-colors duration-300 font-light tracking-wide">
+                        magaavelan21@gmail.com
+                    </a>
+                    <span class="w-px h-4 bg-white/10"></span>
+                    <a href="tel:+918668177022" class="text-sm text-gray-400 hover:text-[#FF4500] transition-colors duration-300 font-light tracking-wide">
+                        +91 8668177022
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE HEADER WITH PARALLAX BACKGROUND -->
+        <section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-32 pb-20">
+            <!-- Parallax Background Image -->
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-fixed bg-cover bg-center" style="background-image: url('{% static 'hello/images/saveetha_college.jpg' %}');"></div>
+                <!-- Dark Overlay Gradient for Readability -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-slate-950/80 to-[#050505]"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center flex flex-col items-center justify-center h-full">
+                <div class="max-w-4xl mx-auto">
+                    <div class="reveal">
+                        <h1 class="text-5xl md:text-7xl font-medium leading-[1.1] tracking-tight mb-6 text-[#ffe0e0] mix-blend-overlay font-serif" 
+                            style="text-shadow: 0 0 12px rgba(255,255,255,0.71);">
+                            B.E. Computer Science <br />
+                            <span class="italic font-light text-[#FF4500]">Engineering</span>
+                        </h1>
+                    </div>
+                    
+                    <div class="reveal" style="transition-delay: 200ms;">
+                        <p class="text-base md:text-lg text-[#ffe0e0]/90 max-w-lg mx-auto font-light tracking-wide leading-relaxed mix-blend-overlay"
+                           style="text-shadow: 0 0 12px rgba(255,255,255,0.71);">
+                            Saveetha Engineering College | Four Years of Innovation & Excellence
+                        </p>
+                    </div>
+
+                    <div class="reveal flex flex-col items-center gap-6 mt-12" style="transition-delay: 400ms;">
+                        <div class="flex items-center gap-4 text-[10px] md:text-xs text-white/40 uppercase tracking-widest font-mono">
+                           <span id="current-time">11:11 PM</span>
+                           <span class="w-px h-3 bg-white/20"></span>
+                           <span>Chennai, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-YEAR COLLEGE PROGRESSION SECTION -->
+        <section id="college" class="py-40 relative overflow-hidden">
+            <!-- Floating 3D Geometric Shapes -->
+            <div class="absolute -left-32 top-20 w-64 h-64 gradient-orb orb-1 float-shape-1 pointer-events-none"></div>
+            <div class="absolute -right-40 bottom-40 w-80 h-80 gradient-orb orb-2 float-shape-2 pointer-events-none"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <!-- 4-Year Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-7xl mx-auto mt-20">
+                    
+                    <!-- Year 1: Foundation -->
+                    <div class="reveal year-card">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl overflow-hidden hover:shadow-[0_20px_60px_rgba(255,69,0,0.2)]">
+                            <div class="p-8">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-10 h-10 rounded-full bg-[#FF4500]/20 flex items-center justify-center">
+                                        <span class="text-[#FF4500] font-bold text-lg">1</span>
+                                    </div>
+                                    <span class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest">Year One</span>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-serif mb-3 text-white">
+                                    Foundation & Fundamentals
+                                </h3>
+                                <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                                    <strong>Semester 1 & 2</strong>
+                                </p>
+                                <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Programming Fundamentals (C, C++)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Data Structures & Algorithms</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Digital Logic & Computer Architecture</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Mathematics for Computing</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Engineering Graphics & CAD</span>
+                                    </li>
+                                </ul>
+                                <p class="text-gray-500 text-xs italic">Built strong fundamentals in programming, securing straight 'A' grades in Python and C. Despite initial freshman nervousness about a new environment, navigating Saveetha's custom 'Flexi Learn' system allowed me to adapt smoothly and gain momentum.</p>
+                            </div>
+                            <div class="college-image h-64 border-t border-white/10">
+                                <img src="{% static 'hello/images/11.jpg.jpeg' %}" alt="Year 1" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Year 2: Core Development -->
+                    <div class="reveal year-card" style="transition-delay: 100ms;">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl overflow-hidden hover:shadow-[0_20px_60px_rgba(255,69,0,0.2)]">
+                            <div class="p-8">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-10 h-10 rounded-full bg-[#FF4500]/20 flex items-center justify-center">
+                                        <span class="text-[#FF4500] font-bold text-lg">2</span>
+                                    </div>
+                                    <span class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest">Year Two</span>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-serif mb-3 text-white">
+                                    Core Development
+                                </h3>
+                                <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                                    <strong>Semester 3 & 4</strong>
+                                </p>
+                                <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Object-Oriented Programming (Java)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Database Management Systems</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Operating Systems</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Web Technologies (HTML, CSS, JavaScript)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Software Engineering Principles</span>
+                                    </li>
+                                </ul>
+                                <p class="text-gray-500 text-xs italic">As the curriculum accelerated into heavy core frameworks like Operating Systems and DBMS, I hit a rough patch where I temporarily lost academic traction and interest, resulting in tough backlogs that tested my commitment.</p>
+                            </div>
+                            <div class="college-image h-64 border-t border-white/10">
+                                <img src="{% static 'hello/images/22.jpg.jpeg' %}" alt="Year 2" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Year 3: Specialization -->
+                    <div class="reveal year-card" style="transition-delay: 200ms;">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl overflow-hidden hover:shadow-[0_20px_60px_rgba(255,69,0,0.2)]">
+                            <div class="p-8">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-10 h-10 rounded-full bg-[#FF4500]/20 flex items-center justify-center">
+                                        <span class="text-[#FF4500] font-bold text-lg">3</span>
+                                    </div>
+                                    <span class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest">Year Three</span>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-serif mb-3 text-white">
+                                    Specialization & Projects
+                                </h3>
+                                <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                                    <strong>Semester 5 & 6</strong>
+                                </p>
+                                <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Artificial Intelligence & Machine Learning</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Computer Networks & Security</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Cloud Computing & DevOps</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Major Project Development</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Internship & Industry Exposure</span>
+                                    </li>
+                                </ul>
+                                <p class="text-gray-500 text-xs italic">A major turning point. I moved to a private room outside campus to break distractions, regain full focus, and cultivate self-reliance. Now executing a relentless comeback strategy, channelizing all my grit into mastering complex engineering modules like Compiler Design and Cryptography to clear my papers.</p>
+                            </div>
+                            <div class="college-image h-64 border-t border-white/10">
+                                <img src="{% static 'hello/images/33.jpg.jpeg' %}" alt="Year 3" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Year 4: Final Year & Vision -->
+                    <div class="reveal year-card" style="transition-delay: 300ms;">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl overflow-hidden hover:shadow-[0_20px_60px_rgba(255,69,0,0.2)]">
+                            <div class="p-8">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-10 h-10 rounded-full bg-[#FF4500]/20 flex items-center justify-center">
+                                        <span class="text-[#FF4500] font-bold text-lg">4</span>
+                                    </div>
+                                    <span class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest">Year Four</span>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-serif mb-3 text-white">
+                                    Final Year & Vision
+                                </h3>
+                                <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                                    <strong>Semester 7 & 8</strong>
+                                </p>
+                                <ul class="text-gray-400 text-sm space-y-2 mb-6">
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Advanced Electives (Blockchain, IoT, etc.)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Final Year Project / Capstone</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Professional Development & Certifications</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Industry Collaboration & Placements</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-0.5"></iconify-icon>
+                                        <span>Prepared for Professional Excellence</span>
+                                    </li>
+                                </ul>
+                                <p class="text-gray-500 text-xs italic">Focused on transforming challenges into mastery. Channeling my renewed discipline into advanced electives and the final capstone project, preparing to transition seamlessly into the tech industry with resilience, practical development expertise, and a solid problem-solving mindset.</p>
+                            </div>
+                            <div class="college-image h-64 border-t border-white/10">
+                                <img src="{% static 'hello/images/44.jpg.jpeg' %}" alt="Year 4" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Overview Section -->
+                <div class="reveal mt-32 bg-[#111] border border-white/10 rounded-2xl p-12 max-w-4xl mx-auto hover:border-[#FF4500]/50 transition-all duration-500">
+                    <h2 class="text-3xl font-serif mb-6 text-white">
+                        Saveetha Engineering College
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div>
+                            <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-2">Institution</p>
+                            <p class="text-gray-400">Saveetha Engineering College, Chennai</p>
+                        </div>
+                        <div>
+                            <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-2">Degree</p>
+                            <p class="text-gray-400">B.E. in Computer Science Engineering</p>
+                        </div>
+                        <div>
+                            <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-2">Duration</p>
+                            <p class="text-gray-400">4 Years (2021- 2025) </p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mt-8">
+                        My four-year journey at Saveetha Engineering College was transformative. I gained comprehensive knowledge in computer science fundamentals, specialized in emerging technologies, and developed practical skills through real-world projects and industry collaborations. This education shaped my approach to solving complex problems with elegant, innovative solutions.
+                    </p>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="flex justify-between items-center mt-32 pt-12 border-t border-white/10">
+                    <a href="{% url 'portfolio:schooling' %}" class="text-gray-400 hover:text-[#FF4500] transition-colors flex items-center gap-2">
+                        <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                        Schooling
+                    </a>
+                    <a href="{% url 'portfolio:aboutme' %}" class="text-gray-400 hover:text-[#FF4500] transition-colors flex items-center gap-2">
+                        About Me
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-20 border-t border-white/5 bg-[#050505] relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+                    <div class="w-full md:w-auto">
+                        <h2 class="text-[10vw] leading-[0.8] tracking-tighter text-white/10 font-bold select-none pointer-events-none">
+                            SUPERDESIGN.
+                        </h2>
+                    </div>
+                    
+                    <div class="flex flex-col gap-8 text-right">
+                        <div class="flex flex-col gap-4 text-gray-400">
+                            <a href="#" id="footer-ig-link" class="hover:text-[#FF4500] transition-colors">Instagram</a>
+                            <a href="#" id="footer-tw-link" class="hover:text-[#FF4500] transition-colors">Twitter</a>
+                            <a href="#" id="footer-li-link" class="hover:text-[#FF4500] transition-colors">LinkedIn</a>
+                        </div>
+                        <p class="text-sm text-gray-600">© 2024 Superdesign. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- GLOBAL SCRIPTS -->
+    <script>
+        // 1. Reveal Elements on Scroll using Intersection Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 2. Navbar Scroll Effect
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4', 'bg-[#050505]/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+                nav.classList.remove('py-8', 'bg-transparent');
+            } else {
+                nav.classList.remove('py-4', 'bg-[#050505]/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+                nav.classList.add('py-8', 'bg-transparent');
+            }
+        });
+
+        // 3. Update Time Clock
+        function updateTime() {
+            const clockEl = document.getElementById('current-time');
+            if (clockEl) {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; 
+                clockEl.textContent = `${hours}:${minutes} ${ampm}`;
+            }
+        }
+        setInterval(updateTime, 60000);
+        updateTime();
+    </script>
+</body>
+</html>

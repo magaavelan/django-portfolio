@@ -1,0 +1,210 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-[#050505] selection:bg-[#FF4500] selection:text-white">
+        <!-- Ambient noise/atmosphere overlay (kept consistent with index.html) -->
+        <div class="noise-overlay"></div>
+
+        <!-- HERO-LIKE AMBIENT RADIAL EFFECT (kept consistent with index.html) -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#FF4500]/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <!-- CONTENT CORE -->
+        <section id="portal-grid-section" class="py-32 relative border-t border-white/5 bg-[#050505]">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-3xl mx-auto text-center mb-20">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#FF4500] font-mono block mb-3">// System Applications</span>
+                    <h2 class="text-4xl md:text-6xl font-serif tracking-tight text-white mb-6">
+                        Active Core <span class="italic font-light text-gray-400">Portals.</span>
+                    </h2>
+                    <p class="text-gray-400 max-w-md mx-auto text-sm leading-relaxed">
+                        Select an operational utility module. Each system runs on local client state with isolated asset pipelines.
+                    </p>
+                </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+
+                    <div class="flex flex-col h-full justify-between">
+                        <a href="{% url 'fitness:fitform' %}" class="group block relative rounded-2xl border border-white/10 bg-[#111111]/60 backdrop-blur-md p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#FF4500]/40 hover:shadow-[0_20px_50px_rgba(255,69,0,0.15)]">
+
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-12 h-12 rounded-xl bg-[#FF4500]/10 flex items-center justify-center text-[#FF4500] group-hover:bg-[#FF4500] group-hover:text-white transition-all duration-500">
+                                    <iconify-icon icon="lucide:heart-pulse" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-[10px] font-mono tracking-widest text-[#FF4500] bg-[#FF4500]/10 px-2.5 py-1 rounded">MOD-05</span>
+                            </div>
+
+                            <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-[#FF4500] transition-colors duration-300">
+                                FitForm Optimizer
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                                Build caloric targets and a weekly training split based on your physique inputs.
+                            </p>
+
+                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF4500] opacity-80 group-hover:opacity-100 group-hover:gap-4 transition-all">
+                                <span>Initialize App</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col h-full justify-between">
+                        <a href="{% url 'portfolio:resumemaker' %}" class="group block relative rounded-2xl border border-white/10 bg-[#111111]/60 backdrop-blur-md p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#FF4500]/40 hover:shadow-[0_20px_50px_rgba(255,69,0,0.15)]">
+
+
+
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-12 h-12 rounded-xl bg-[#FF4500]/10 flex items-center justify-center text-[#FF4500] group-hover:bg-[#FF4500] group-hover:text-white transition-all duration-500">
+                                    <iconify-icon icon="lucide:file-text" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-[10px] font-mono tracking-widest text-[#FF4500] bg-[#FF4500]/10 px-2.5 py-1 rounded">MOD-01</span>
+                            </div>
+                            
+                            <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-[#FF4500] transition-colors duration-300">
+                                Resume Maker
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                                An interactive, structured data workspace optimized to build and export elegant professional summaries, histories, and skills layouts.
+                            </p>
+                            
+                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF4500] opacity-80 group-hover:opacity-100 group-hover:gap-4 transition-all">
+                                <span>Initialize App</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col h-full justify-between">
+                        <a href="{% url 'portfolio:calculator' %}" class="group block relative rounded-2xl border border-white/10 bg-[#111111]/60 backdrop-blur-md p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#FF4500]/40 hover:shadow-[0_20px_50px_rgba(255,69,0,0.15)]">
+
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-[#FF4500] group-hover:text-white transition-all duration-500">
+                                    <iconify-icon icon="lucide:calculator" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-[10px] font-mono tracking-widest text-white/30 bg-white/5 px-2.5 py-1 rounded">MOD-02</span>
+                            </div>
+                            
+                            <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-[#FF4500] transition-colors duration-300">
+                                Portal Calculator
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                                A clean glassmorphic computer utility engineered with premium CSS logic operators matching the core dark platform look.
+                            </p>
+                            
+                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 group-hover:text-[#FF4500] group-hover:gap-4 transition-all">
+                                <span>Initialize App</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col h-full justify-between">
+                        <a href="{% url 'portfolio:doc_intel' %}" class="group block relative rounded-2xl border border-white/10 bg-[#111111]/60 backdrop-blur-md p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#FF4500]/40 hover:shadow-[0_20px_50px_rgba(255,69,0,0.15)]">
+
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-[#FF4500] group-hover:text-white transition-all duration-500">
+                                    <iconify-icon icon="lucide:binary" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-[10px] font-mono tracking-widest text-white/30 bg-white/5 px-2.5 py-1 rounded">MOD-03</span>
+                            </div>
+                            
+                            <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-[#FF4500] transition-colors duration-300">
+                                DocIntel Analyzer
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                                An isolated server-side Python utility designed to parse text data arrays, calculate analytical counts, and compile metrics summaries.
+                            </p>
+                            
+                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 group-hover:text-[#FF4500] group-hover:gap-4 transition-all">
+                                <span>Initialize App</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col h-full justify-between">
+                        <a href="{% url 'portfolio:wealth_planner' %}" class="group block relative rounded-2xl border border-white/10 bg-[#111111]/60 backdrop-blur-md p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#FF4500]/40 hover:shadow-[0_20px_50px_rgba(255,69,0,0.15)]">
+
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-[#FF4500] group-hover:text-white transition-all duration-500">
+                                    <iconify-icon icon="lucide:chart-line" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-[10px] font-mono tracking-widest text-white/30 bg-white/5 px-2.5 py-1 rounded">MOD-04</span>
+                            </div>
+                            
+                            <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-[#FF4500] transition-colors duration-300">
+                                Indian Wealth Planner
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                                An automated FinTech asset allocation engine that splits an investment corpus across live NSE stocks (via yfinance) and Indian Mutual Funds (via mftool) to mathematically forecast multi-year compound growth milestones.
+                            </p>
+                            
+                            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 group-hover:text-[#FF4500] group-hover:gap-4 transition-all">
+                                <span>INITIALIZE APP</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- GLOBAL SCRIPTS (kept consistent with index.html reveal behavior) -->
+        <script>
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        </script>
+    </div>
+</body>
+</html>
+
+
+

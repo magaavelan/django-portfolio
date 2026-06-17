@@ -1,0 +1,386 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #FF4500;
+            --card: #111111;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Noise Texture Overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.05;
+            mix-blend-mode: overlay;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+        }
+
+        /* Floating 3D Geometric Shapes */
+        @keyframes float-slow-1 {
+            0%, 100% { transform: translateY(0) translateX(0) rotateZ(0deg); }
+            33% { transform: translateY(-30px) translateX(20px) rotateZ(120deg); }
+            66% { transform: translateY(20px) translateX(-15px) rotateZ(240deg); }
+        }
+
+        @keyframes float-slow-2 {
+            0%, 100% { transform: translateY(0) translateX(0) rotateZ(0deg); }
+            33% { transform: translateY(25px) translateX(-25px) rotateZ(-120deg); }
+            66% { transform: translateY(-20px) translateX(15px) rotateZ(-240deg); }
+        }
+
+        @keyframes float-slow-3 {
+            0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-40px) rotateX(180deg) rotateY(180deg); }
+        }
+
+        .float-shape-1 {
+            animation: float-slow-1 20s ease-in-out infinite;
+        }
+
+        .float-shape-2 {
+            animation: float-slow-2 24s ease-in-out infinite;
+        }
+
+        .float-shape-3 {
+            animation: float-slow-3 18s ease-in-out infinite;
+        }
+
+        /* Gradient Orbs */
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.2;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.5), transparent);
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 100, 50, 0.3), transparent);
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.25), transparent);
+        }
+
+        /* Skill Badge Hover */
+        .skill-badge {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .skill-badge:hover {
+            background-color: rgba(255, 69, 0, 0.2);
+            border-color: rgba(255, 69, 0, 0.6);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-[#050505] selection:bg-[#FF4500] selection:text-white">
+        <div class="noise-overlay"></div>
+
+        <!-- GLOBAL NAVBAR -->
+        <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-8">
+            <div class="container mx-auto px-6 flex items-center justify-between">
+                <a href="{% url 'portfolio:index' %}" id="nav-logo-link" class="text-2xl font-bold tracking-tighter font-serif">
+                    Superdesign.
+                </a>
+                
+                <!-- Contact Info - Minimalist Style -->
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="mailto:magaavelan21@gmail.com" class="text-sm text-gray-400 hover:text-[#FF4500] transition-colors duration-300 font-light tracking-wide">
+                        magaavelan21@gmail.com
+                    </a>
+                    <span class="w-px h-4 bg-white/10"></span>
+                    <a href="tel:+918668177022" class="text-sm text-gray-400 hover:text-[#FF4500] transition-colors duration-300 font-light tracking-wide">
+                        +91 8668177022
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE HEADER -->
+        <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-32 pb-20 bg-[#050505]">
+            <div class="absolute inset-0 z-0 pointer-events-none select-none">
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505] z-10"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-20 text-center flex flex-col items-center justify-center h-full">
+                <div class="max-w-4xl mx-auto">
+                    <div class="reveal">
+                        <h1 class="text-5xl md:text-7xl font-medium leading-[1.1] tracking-tight mb-6 text-[#ffe0e0] mix-blend-overlay font-serif" 
+                            style="text-shadow: 0 0 12px rgba(255,255,255,0.71);">
+                            About <br />
+                            <span class="italic font-light text-[#FF4500]">Me</span>
+                        </h1>
+                    </div>
+                    
+                    <div class="reveal" style="transition-delay: 200ms;">
+                        <p class="text-base md:text-lg text-[#ffe0e0]/90 max-w-lg mx-auto font-light tracking-wide leading-relaxed mix-blend-overlay"
+                           style="text-shadow: 0 0 12px rgba(255,255,255,0.71);">
+                            A creative professional passionate about design, innovation, and transforming ideas into reality.
+                        </p>
+                    </div>
+
+                    <div class="reveal flex flex-col items-center gap-6 mt-12" style="transition-delay: 400ms;">
+                        <div class="flex items-center gap-4 text-[10px] md:text-xs text-white/40 uppercase tracking-widest font-mono">
+                           <span id="current-time">11:11 PM</span>
+                           <span class="w-px h-3 bg-white/20"></span>
+                           <span>NYC, USA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME MODULAR SECTION -->
+        <section id="aboutme" class="py-40 relative overflow-hidden">
+            <!-- Floating 3D Geometric Shapes -->
+            <div class="absolute -left-32 top-20 w-64 h-64 gradient-orb orb-1 float-shape-1 pointer-events-none"></div>
+            <div class="absolute -right-40 bottom-40 w-80 h-80 gradient-orb orb-2 float-shape-2 pointer-events-none"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <!-- Asymmetrical Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    
+                    <!-- Profile Section (Larger) -->
+                    <div class="md:col-span-2 reveal">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl p-8 hover:border-[#FF4500]/50 transition-all duration-500">
+                            <h2 class="text-3xl font-serif mb-6 text-white">
+                                Professional Profile
+                            </h2>
+                            <p class="text-gray-400 leading-relaxed">
+                                I am a focused Computer Science and Engineering graduate (2025) from Saveetha Engineering College, actively specialized in Python Full-Stack Development. My technical core centers on building clean, high-performance web applications using HTML, CSS, Python, SQL, and the Django framework. As a fresher, I combine a strong foundational knowledge of computer systems with practical modern web development skills to engineer clean, responsive digital solutions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Facts -->
+                    <div class="reveal" style="transition-delay: 100ms;">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl p-8 hover:border-[#FF4500]/50 transition-all duration-500 h-full">
+                            <h3 class="text-xl font-serif mb-6 text-white">
+                                Quick Facts
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-1">Location</p>
+                                    <p class="text-gray-400">Chennai, India</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-1">Specialization</p>
+                                    <p class="text-gray-400">Python Full-Stack Development</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-1">Experience</p>
+                                    <p class="text-gray-400">Fresher / Entry-Level</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-1">Passion</p>
+                                    <p class="text-gray-400">Web Engineering & Problem Solving</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Skills -->
+                    <div class="md:col-span-1 reveal" style="transition-delay: 200ms;">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl p-8 hover:border-[#FF4500]/50 transition-all duration-500">
+                            <h3 class="text-xl font-serif mb-6 text-white">
+                                Core Skills
+                            </h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="skill-badge px-4 py-2 rounded-full border border-white/20 text-sm text-gray-300 hover:text-[#FF4500]">Python</span>
+                                <span class="skill-badge px-4 py-2 rounded-full border border-white/20 text-sm text-gray-300 hover:text-[#FF4500]">Django</span>
+                                <span class="skill-badge px-4 py-2 rounded-full border border-white/20 text-sm text-gray-300 hover:text-[#FF4500]">HTML/CSS</span>
+                                <span class="skill-badge px-4 py-2 rounded-full border border-white/20 text-sm text-gray-300 hover:text-[#FF4500]">JavaScript</span>
+                                <span class="skill-badge px-4 py-2 rounded-full border border-white/20 text-sm text-gray-300 hover:text-[#FF4500]">SQL</span>
+                                <span class="skill-badge px-4 py-2 rounded-full border border-white/20 text-sm text-gray-300 hover:text-[#FF4500]">Tailwind CSS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills -->
+                    <div class="md:col-span-2 reveal" style="transition-delay: 300ms;">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl p-8 hover:border-[#FF4500]/50 transition-all duration-500">
+                            <h3 class="text-xl font-serif mb-6 text-white">
+                                Technical Expertise
+                            </h3>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-3">Frontend</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">HTML</span>
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">CSS</span>
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">JavaScript</span>
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">Tailwind CSS</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-[#FF4500] text-sm font-semibold uppercase tracking-widest mb-3">Backend</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">Python</span>
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">Django</span>
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">SQL</span>
+                                        <span class="skill-badge px-3 py-1 rounded-full border border-white/20 text-xs text-gray-300 hover:text-[#FF4500]">PostgreSQL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="reveal" style="transition-delay: 400ms;">
+                        <div class="bg-[#111] border border-white/10 rounded-2xl p-8 hover:border-[#FF4500]/50 transition-all duration-500">
+                            <h3 class="text-xl font-serif mb-6 text-white">
+                                Achievements
+                            </h3>
+                            <ul class="space-y-3 text-gray-400 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-1"></iconify-icon>
+                                    <span>Successfully completed B.E. in Computer Science and Engineering</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-1"></iconify-icon>
+                                    <span>Developed dynamic web architectures using Python and Django</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-1"></iconify-icon>
+                                    <span>Designed structured databases using SQL for application logic</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <iconify-icon icon="lucide:check" class="text-[#FF4500] flex-shrink-0 mt-1"></iconify-icon>
+                                    <span>Trained in creating responsive, clean frontend interface designs</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="flex justify-between items-center mt-32 pt-12 border-t border-white/10">
+                    <a href="{% url 'portfolio:college' %}" class="text-gray-400 hover:text-[#FF4500] transition-colors flex items-center gap-2">
+                        <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                        College
+                    </a>
+                    <a href="{% url 'portfolio:index' %}" class="text-gray-400 hover:text-[#FF4500] transition-colors flex items-center gap-2">
+                        Back to Home
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-20 border-t border-white/5 bg-[#050505] relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+                    <div class="w-full md:w-auto">
+                        <h2 class="text-[10vw] leading-[0.8] tracking-tighter text-white/10 font-bold select-none pointer-events-none">
+                            SUPERDESIGN.
+                        </h2>
+                    </div>
+                    
+                    <div class="flex flex-col gap-8 text-right">
+                        <div class="flex flex-col gap-4 text-gray-400">
+                            <a href="#" id="footer-ig-link" class="hover:text-[#FF4500] transition-colors">Instagram</a>
+                            <a href="#" id="footer-tw-link" class="hover:text-[#FF4500] transition-colors">Twitter</a>
+                            <a href="#" id="footer-li-link" class="hover:text-[#FF4500] transition-colors">LinkedIn</a>
+                        </div>
+                        <p class="text-sm text-gray-600">© 2024 Superdesign. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- GLOBAL SCRIPTS -->
+    <script>
+        // 1. Reveal Elements on Scroll using Intersection Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 2. Navbar Scroll Effect
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4', 'bg-[#050505]/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+                nav.classList.remove('py-8', 'bg-transparent');
+            } else {
+                nav.classList.remove('py-4', 'bg-[#050505]/80', 'backdrop-blur-md', 'border-b', 'border-white/5');
+                nav.classList.add('py-8', 'bg-transparent');
+            }
+        });
+
+        // 3. Update Time Clock
+        function updateTime() {
+            const clockEl = document.getElementById('current-time');
+            if (clockEl) {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; 
+                clockEl.textContent = `${hours}:${minutes} ${ampm}`;
+            }
+        }
+        setInterval(updateTime, 60000);
+        updateTime();
+    </script>
+</body>
+</html>
